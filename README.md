@@ -21,11 +21,17 @@ translation only while the active terminal is running Codex.
 | --- | --- |
 | VS Code editor | Native paste |
 | Regular integrated terminal | Native text paste |
-| Active integrated terminal running Codex | Codex clipboard-image paste |
+| Active Codex terminal, image clipboard | Codex clipboard-image paste |
+| Active Codex terminal, text clipboard | Native text paste |
 | Another terminal while Codex runs elsewhere | Native text paste |
 | Same terminal after Codex exits | Native text paste |
 
-When the mapping is active, the status bar displays `Codex: ⌘V image`.
+When smart paste is active, the status bar displays `Codex: smart ⌘V`.
+
+The extension checks the macOS clipboard type on every paste. It sends `Ctrl+V`
+to Codex only when an image format is present; ordinary text is delegated to VS
+Code's native terminal paste command. If clipboard inspection fails, it safely
+falls back to native paste.
 
 ## Requirements
 
@@ -56,7 +62,9 @@ published.
 2. Run `codex` normally.
 3. Copy a screenshot or image to the macOS clipboard.
 4. Press `Cmd+V` in the Codex composer.
-5. Exit Codex. The terminal immediately returns to normal text paste.
+5. Copy some text and press `Cmd+V` in the same Codex session to verify native
+   text paste still works.
+6. Exit Codex. The terminal remains on VS Code's native paste behavior.
 
 ## Settings
 

@@ -19,7 +19,7 @@ Repository: `https://github.com/NikFranki/codex-smart-image-paste`
 
 4. Open [Visual Studio Marketplace management](https://marketplace.visualstudio.com/manage).
 5. Choose **New extension → Visual Studio Code**.
-6. Upload `codex-smart-image-paste-0.1.0.vsix`.
+6. Upload the generated `codex-smart-image-paste-<version>.vsix`.
 
 The `publisher` field in `package.json` must remain `Franki` unless the Marketplace
 publisher account changes.

@@ -18,9 +18,10 @@ In the development host:
 
 1. Open an integrated terminal.
 2. Run `codex`.
-3. Confirm that `Codex: ⌘V image` appears in the status bar.
+3. Confirm that `Codex: smart ⌘V` appears in the status bar.
 4. Paste a clipboard image with `Cmd+V`.
-5. Exit Codex and verify that ordinary text paste is restored.
+5. Copy and paste ordinary text with `Cmd+V` without exiting Codex.
+6. Exit Codex and verify that ordinary text paste still works.
 
 ## Architecture
 
@@ -37,5 +38,5 @@ key. When either condition is false, VS Code's native paste command wins.
 npm test
 ```
 
-The test suite covers command recognition, false positives, custom patterns, and
-invalid-pattern fallback.
+The test suite covers command recognition, false positives, custom patterns,
+invalid-pattern fallback, and macOS clipboard image-type recognition.

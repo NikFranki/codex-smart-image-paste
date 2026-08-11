@@ -14,7 +14,8 @@ Codex CLI 支持图片输入。在 macOS 终端里复制截图后，按 `Ctrl+V`
 ```text
 编辑器                         Cmd+V → 普通粘贴
 普通 VS Code 集成终端          Cmd+V → 文本粘贴
-正在运行 Codex 的集成终端      Cmd+V → 图片粘贴
+Codex 终端 + 图片剪贴板         Cmd+V → 图片粘贴
+Codex 终端 + 文本剪贴板         Cmd+V → 文本粘贴
 退出 Codex                    Cmd+V → 自动恢复文本粘贴
 ```
 
@@ -49,7 +50,9 @@ Shell Integration 报告命令开始
     ↓
 扩展标记该终端正在运行 Codex
     ↓
-当前焦点位于该终端时，Cmd+V 发送 0x16（Ctrl+V）
+当前焦点位于该终端时，Cmd+V 先检查 macOS 剪贴板类型
+  ├─ 含图片格式：发送 0x16（Ctrl+V）
+  └─ 普通文本：调用 VS Code 原生终端粘贴
     ↓
 Codex 退出或用户切换到其他终端
     ↓
@@ -57,7 +60,12 @@ Codex 退出或用户切换到其他终端
 ```
 
 这里的 `0x16` 是 `Ctrl+V` 对应的控制字符，也是 Codex CLI 用于读取剪贴板图片
-的快捷键。
+的快捷键。关键点是不能无条件发送它，否则在 Codex 会话内复制普通文本时，
+`Cmd+V` 也会被误当成图片粘贴。
+
+扩展通过 macOS `clipboard info` 判断剪贴板是否包含 PNG、JPEG、TIFF、GIF 等
+图片格式。只有检测到图片时才发送 `Ctrl+V`；普通文本调用 VS Code 原生终端
+粘贴。检测失败时也优先回退到原生粘贴，避免吞掉用户的文本。
 
 ## 安装
 
@@ -97,16 +105,18 @@ Cmd+V
 输入框出现 `[Image #1]` 即表示成功。状态栏会显示：
 
 ```text
-Codex: ⌘V image
+Codex: smart ⌘V
 ```
 
-退出 Codex 后，不需要做任何操作，`Cmd+V` 会自动恢复为普通文本粘贴。
+在 Codex 内复制普通文本后，同一个 `Cmd+V` 会执行原生文本粘贴。退出 Codex
+后，不需要做任何操作，`Cmd+V` 仍保持普通文本粘贴。
 
 ## 多终端场景
 
 扩展按终端分别记录状态：
 
-- Terminal A 正在运行 Codex：在 A 中 `Cmd+V` 粘贴图片。
+- Terminal A 正在运行 Codex：图片剪贴板用 `Cmd+V` 粘贴图片，文本剪贴板用
+  `Cmd+V` 粘贴文本。
 - 切换到普通 Terminal B：在 B 中 `Cmd+V` 仍粘贴文本。
 - 切回 A：图片粘贴重新生效。
 - A 中退出 Codex：A 自动恢复普通文本粘贴。

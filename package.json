@@ -2,7 +2,7 @@
   "name": "codex-smart-image-paste",
   "displayName": "Codex Smart Image Paste",
   "description": "Use Cmd+V to paste clipboard images into Codex CLI in VS Code, with automatic terminal detection and native paste everywhere else.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "Franki",
   "author": {
     "name": "Franki",
@@ -46,7 +46,7 @@
     "commands": [
       {
         "command": "codexSmartImagePaste.pasteImage",
-        "title": "Codex: Paste Clipboard Image"
+        "title": "Codex: Smart Paste Clipboard"
       }
     ],
     "keybindings": [

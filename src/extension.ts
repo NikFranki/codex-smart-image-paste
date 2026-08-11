@@ -4,6 +4,7 @@ import {
   compileCommandPattern,
   isCodexCommand,
 } from "./commandDetection";
+import { macClipboardContainsImage } from "./clipboardDetection";
 
 const CONTEXT_KEY = "codexSmartImagePaste.codexActive";
 const CONFIG_SECTION = "codexSmartImagePaste";
@@ -22,9 +23,9 @@ export function activate(context: vscode.ExtensionContext): void {
     100,
   );
   statusBar.name = "Codex Smart Image Paste";
-  statusBar.text = "$(file-media) Codex: ⌘V image";
+  statusBar.text = "$(file-media) Codex: smart ⌘V";
   statusBar.tooltip =
-    "Cmd+V sends Ctrl+V to paste a clipboard image into Codex CLI.";
+    "Cmd+V pastes images through Codex and text through VS Code's native terminal paste.";
 
   const loadConfiguration = (): void => {
     const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
@@ -109,13 +110,18 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.commands.registerCommand(
       "codexSmartImagePaste.pasteImage",
-      () => {
+      async () => {
         const terminal = vscode.window.activeTerminal;
         if (!terminal || !executionsByTerminal.get(terminal)?.size) {
           return;
         }
 
-        terminal.sendText("\u0016", false);
+        if (await macClipboardContainsImage()) {
+          terminal.sendText("\u0016", false);
+          return;
+        }
+
+        await vscode.commands.executeCommand("workbench.action.terminal.paste");
       },
     ),
     {
