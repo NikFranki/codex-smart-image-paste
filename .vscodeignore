@@ -1,0 +1,9 @@
+.github/**
+.vscode/**
+docs/**
+src/**
+test/**
+.gitignore
+AGENTS.md
+tsconfig.json
+**/*.map

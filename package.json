@@ -1,0 +1,90 @@
+{
+  "name": "codex-smart-image-paste",
+  "displayName": "Codex Smart Image Paste",
+  "description": "Use Cmd+V to paste clipboard images into Codex CLI in VS Code, with automatic terminal detection and native paste everywhere else.",
+  "version": "0.1.0",
+  "publisher": "Franki",
+  "author": {
+    "name": "Franki",
+    "email": "8024ldbryant@gmail.com",
+    "url": "https://github.com/NikFranki"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NikFranki/codex-smart-image-paste.git"
+  },
+  "homepage": "https://github.com/NikFranki/codex-smart-image-paste#readme",
+  "bugs": {
+    "url": "https://github.com/NikFranki/codex-smart-image-paste/issues"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#082866",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "codex",
+    "openai",
+    "terminal",
+    "clipboard",
+    "image paste",
+    "cmd v",
+    "macos"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexSmartImagePaste.pasteImage",
+        "title": "Codex: Paste Clipboard Image"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codexSmartImagePaste.pasteImage",
+        "key": "cmd+v",
+        "mac": "cmd+v",
+        "when": "isMac && terminalFocus && codexSmartImagePaste.codexActive"
+      }
+    ],
+    "configuration": {
+      "title": "Codex Smart Image Paste",
+      "properties": {
+        "codexSmartImagePaste.commandPattern": {
+          "type": "string",
+          "default": "(^|[;&|]\\s*)(?:(?:env|sudo|command)\\s+)?(?:[A-Za-z_][A-Za-z0-9_]*=\\S+\\s+)*(?:[^\\s;&|]*/)?codex(?=\\s|$)",
+          "description": "Regular expression used to recognize commands that launch Codex CLI."
+        },
+        "codexSmartImagePaste.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a status bar indicator while Cmd+V is mapped to Codex image paste."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch -p ./",
+    "test": "npm run compile && node --test test/*.test.js",
+    "package": "npm test && vsce package",
+    "publish:marketplace": "npm test && vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.9.0"
+  }
+}
